@@ -1,1 +1,1 @@
-this ks just a place where is upload random codes that looks cool
+this is just a place where is upload random codes that looks cool
