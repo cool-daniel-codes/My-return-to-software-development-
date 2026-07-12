@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METALLICA — Since 1981</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0A0A0B;
+    --panel:#141314;
+    --panel2:#1B1A1B;
+    --blood:#C81E3A;
+    --steel:#B8B8BC;
+    --off:#F2F0EC;
+    --mute:#8A8890;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--off);font-family:'Inter',sans-serif;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  ::selection{background:var(--blood);color:#0A0A0B;}
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--panel2);border:2px solid var(--bg);}
+  ::-webkit-scrollbar-thumb:hover{background:var(--blood);}
+
+  .wave{display:flex;align-items:flex-end;gap:4px;height:100%;}
+  .wave span{
+    display:block;width:5px;background:linear-gradient(to top,var(--blood),#FF6B7F);
+    animation:bounce 1.1s ease-in-out infinite;transform-origin:bottom;border-radius:1px;
+  }
+  @keyframes bounce{0%,100%{transform:scaleY(.2);}50%{transform:scaleY(1);}}
+
+  .grain{
+    position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:50;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:40;
+    background:radial-gradient(ellipse at 50% 0%, transparent 40%, rgba(0,0,0,.6) 100%);
+  }
+  .blob{position:absolute;border-radius:9999px;filter:blur(100px);opacity:.28;pointer-events:none;}
+
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid #262526;transition:.3s ease;position:relative;}
+  .card:hover{border-color:var(--blood);transform:translateY(-3px);box-shadow:0 20px 60px -20px rgba(200,30,58,.3);}
+
+  .glass{background:rgba(20,19,20,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+
+  .marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .glow-text{text-shadow:0 0 60px rgba(200,30,58,.45), 0 0 120px rgba(184,184,188,.08);}
+
+  .ornament{background:linear-gradient(90deg,transparent,#2A292B 20%,#2A292B 80%,transparent);height:1px;}
+  .num{-webkit-text-stroke:1px #333234;color:transparent;}
+
+  .btn-primary{background:linear-gradient(135deg,var(--blood),#8F1428);color:var(--off);box-shadow:0 10px 30px -8px rgba(200,30,58,.55);transition:.25s ease;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(200,30,58,.75);}
+  .btn-outline{border:1px solid #2A292B;transition:.25s ease;}
+  .btn-outline:hover{border-color:var(--steel);color:var(--steel);}
+
+  .tab-underline{position:relative;}
+  .tab-underline::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--blood);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;}
+  .tab-underline:hover::after{transform:scaleX(1);}
+
+  @media (prefers-reduced-motion: reduce){.wave span, .marquee-track{animation:none !important;}}
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden relative">
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div class="blob w-[36rem] h-[36rem] bg-[#C81E3A] -top-40 -left-40"></div>
+<div class="blob w-[30rem] h-[30rem] bg-[#5A5A60] top-[30%] -right-40"></div>
+<div class="blob w-[26rem] h-[26rem] bg-[#8F1428] bottom-0 left-1/3"></div>
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-[#242324]">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <span class="display font-bold text-lg tracking-tight">METALLICA</span>
+      <nav class="hidden md:flex items-center gap-8 mono text-xs uppercase tracking-widest text-[var(--mute)]">
+        <button onclick="document.getElementById('hero').scrollIntoView()" class="tab-underline hover:text-[var(--off)] transition-colors">Legacy</button>
+        <button onclick="document.getElementById('discography').scrollIntoView()" class="tab-underline hover:text-[var(--off)] transition-colors">Discography</button>
+        <button onclick="document.getElementById('band').scrollIntoView()" class="tab-underline hover:text-[var(--off)] transition-colors">The Band</button>
+        <button onclick="document.getElementById('tour').scrollIntoView()" class="tab-underline hover:text-[var(--off)] transition-colors">Tour</button>
+      </nav>
+      <button onclick="document.getElementById('tour').scrollIntoView()" class="mono text-xs uppercase tracking-widest px-4 py-2 btn-outline">Tour Info</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="relative pt-40 pb-28 px-6 md:px-10 border-b border-[#242324] overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid md:grid-cols-[1fr_auto] gap-10 items-end">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--blood)] animate-pulse"></span>
+            <p class="mono text-xs uppercase tracking-[0.3em] text-[var(--blood)]">Formed 1981 · Los Angeles, CA</p>
+          </div>
+          <h1 class="display font-bold leading-[0.9] tracking-tight glow-text text-[14vw] md:text-[7vw]">
+            METALLICA
+          </h1>
+          <p class="mt-8 max-w-md text-[var(--mute)] text-base leading-relaxed">
+            Forty-five years of heavy metal, built on speed, precision, and a refusal to compromise. From the thrash of Kill 'Em All to the full-circle riffs of 72 Seasons — this is the discography, the lineup, and the road.
+          </p>
+          <div class="mt-9 flex items-center gap-4 flex-wrap">
+            <button onclick="document.getElementById('discography').scrollIntoView()" class="display font-semibold px-7 py-3.5 btn-primary">Explore Discography</button>
+            <button onclick="document.getElementById('band').scrollIntoView()" class="display font-semibold px-7 py-3.5 btn-outline">Meet the Band</button>
+          </div>
+        </div>
+
+        <div class="card p-6 w-full md:w-72 shrink-0">
+          <div class="absolute -top-px left-6 right-6 ornament"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="mono text-[10px] uppercase tracking-widest text-[var(--blood)] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[var(--blood)] animate-pulse"></span> Now Playing
+            </span>
+            <span class="mono text-[10px] uppercase tracking-widest text-[var(--mute)]">Live archive</span>
+          </div>
+          <div class="h-20 wave">
+            <span style="height:100%;animation-delay:0s"></span>
+            <span style="height:100%;animation-delay:.1s"></span>
+            <span style="height:100%;animation-delay:.2s"></span>
+            <span style="height:100%;animation-delay:.3s"></span>
+            <span style="height:100%;animation-delay:.15s"></span>
+            <span style="height:100%;animation-delay:.05s"></span>
+            <span style="height:100%;animation-delay:.25s"></span>
+            <span style="height:100%;animation-delay:.35s"></span>
+            <span style="height:100%;animation-delay:.4s"></span>
+            <span style="height:100%;animation-delay:.2s"></span>
+          </div>
+          <p class="display font-semibold mt-4 text-sm">Master of Puppets</p>
+          <p class="mono text-xs text-[var(--mute)] mt-1">from Master of Puppets, 1986</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 mt-20 pt-10 border-t border-[#242324]">
+        <div>
+          <p class="display font-bold text-4xl md:text-5xl num">45</p>
+          <p class="mono text-[10px] md:text-xs uppercase tracking-widest text-[var(--mute)] mt-2">Years active</p>
+        </div>
+        <div>
+          <p class="display font-bold text-4xl md:text-5xl num">11</p>
+          <p class="mono text-[10px] md:text-xs uppercase tracking-widest text-[var(--mute)] mt-2">Studio albums</p>
+        </div>
+        <div>
+          <p class="display font-bold text-4xl md:text-5xl num">09</p>
+          <p class="mono text-[10px] md:text-xs uppercase tracking-widest text-[var(--mute)] mt-2">Grammy Awards</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="border-b border-[#242324] bg-[var(--panel)]/60 py-3 overflow-hidden">
+    <div class="marquee-track mono text-xs uppercase tracking-[0.3em] text-[var(--mute)]">
+      <span class="px-6">Kill 'Em All</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">Ride the Lightning</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">Master of Puppets</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">...And Justice for All</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">The Black Album</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">Kill 'Em All</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">Ride the Lightning</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">Master of Puppets</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">...And Justice for All</span><span class="px-6 text-[var(--blood)]">✦</span>
+      <span class="px-6">The Black Album</span><span class="px-6 text-[var(--blood)]">✦</span>
+    </div>
+  </div>
+
+  <!-- DISCOGRAPHY -->
+  <section id="discography" class="max-w-6xl mx-auto px-6 md:px-10 py-24 border-b border-[#242324]">
+    <div class="flex items-end justify-between mb-10 flex-wrap gap-4">
+      <div>
+        <p class="mono text-xs uppercase tracking-[0.3em] text-[var(--blood)] mb-3">Full catalog</p>
+        <h2 class="display font-bold text-3xl md:text-4xl">Discography</h2>
+      </div>
+      <span class="mono text-xs text-[var(--mute)] uppercase tracking-widest">1983 — 2023</span>
+    </div>
+    <div class="divide-y divide-[#242324] border-t border-b border-[#242324]">
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--blood)] text-sm">1983</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Kill 'Em All</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1984</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Ride the Lightning</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1986</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Master of Puppets</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1988</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">...And Justice for All</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1991</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Metallica (The Black Album)</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1996</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Load</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">1997</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">ReLoad</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">2003</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">St. Anger</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">2008</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Death Magnetic</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--mute)] text-sm">2016</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">Hardwired... to Self-Destruct</p>
+      </div>
+      <div class="grid grid-cols-[5rem_1fr] md:grid-cols-[7rem_1fr] items-center py-5 gap-4 group hover:bg-[var(--panel)]/40 transition-colors px-2 -mx-2">
+        <span class="mono text-[var(--blood)] text-sm">2023</span>
+        <p class="display font-semibold group-hover:text-[var(--blood)] transition-colors">72 Seasons</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BAND -->
+  <section id="band" class="max-w-6xl mx-auto px-6 md:px-10 py-24 border-b border-[#242324]">
+    <p class="mono text-xs uppercase tracking-[0.3em] text-[var(--blood)] mb-3">Current lineup</p>
+    <h2 class="display font-bold text-3xl md:text-4xl mb-10">The Band</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card p-7">
+        <div class="absolute -top-px left-7 right-7 ornament"></div>
+        <p class="mono text-xs text-[var(--blood)] mb-3">VOCALS / RHYTHM GUITAR</p>
+        <p class="display font-semibold text-xl">James Hetfield</p>
+        <p class="text-sm text-[var(--mute)] mt-2 leading-relaxed">Co-founder and primary songwriter, with the band since 1981.</p>
+      </div>
+      <div class="card p-7">
+        <div class="absolute -top-px left-7 right-7 ornament"></div>
+        <p class="mono text-xs text-[var(--blood)] mb-3">DRUMS</p>
+        <p class="display font-semibold text-xl">Lars Ulrich</p>
+        <p class="text-sm text-[var(--mute)] mt-2 leading-relaxed">Co-founder and drummer, with the band since 1981.</p>
+      </div>
+      <div class="card p-7">
+        <div class="absolute -top-px left-7 right-7 ornament"></div>
+        <p class="mono text-xs text-[var(--blood)] mb-3">LEAD GUITAR</p>
+        <p class="display font-semibold text-xl">Kirk Hammett</p>
+        <p class="text-sm text-[var(--mute)] mt-2 leading-relaxed">Joined in 1983, ahead of the Kill 'Em All sessions.</p>
+      </div>
+      <div class="card p-7">
+        <div class="absolute -top-px left-7 right-7 ornament"></div>
+        <p class="mono text-xs text-[var(--blood)] mb-3">BASS</p>
+        <p class="display font-semibold text-xl">Robert Trujillo</p>
+        <p class="text-sm text-[var(--mute)] mt-2 leading-relaxed">Joined in 2003, following the St. Anger sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR / CTA -->
+  <section id="tour" class="max-w-6xl mx-auto px-6 md:px-10 py-24">
+    <div class="card p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 overflow-hidden">
+      <div class="absolute -top-px left-10 right-10 ornament"></div>
+      <div class="relative z-10">
+        <p class="mono text-xs uppercase tracking-[0.3em] text-[var(--blood)] mb-4">M72 World Tour</p>
+        <h2 class="display font-bold text-3xl md:text-4xl mb-3">Three years, two nights, no repeat setlists.</h2>
+        <p class="text-[var(--mute)] max-w-md">The M72 World Tour ran from April 2023 to July 2026, with two-night stands built around entirely different setlists each night.</p>
+      </div>
+      <button class="display font-semibold px-8 py-4 btn-primary whitespace-nowrap relative z-10">Tour Archive</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#242324] px-6 md:px-10 py-10 relative z-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <p class="display font-bold text-sm">METALLICA</p>
+      <p class="mono text-xs text-[var(--mute)]">fan tribute · built with HTML, CSS &amp; Tailwind · no images, no tracking</p>
+    </div>
+  </footer>
+
+</body>
+</html>
